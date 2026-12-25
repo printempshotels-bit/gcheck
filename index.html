@@ -23,6 +23,11 @@
     position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0;
     padding-top: env(safe-area-inset-top); box-sizing: border-box; background: #F6F7F9;
   }
+  /* iPhone のホーム画面から開くと 100% はステータスバー分だけ短くなり、下に帯が残る。
+     100vh なら画面の端まで届く（Safari のタブで開いたときは従来どおり） */
+  @media (display-mode: standalone) {
+    html, body, iframe { height: 100vh; }
+  }
   .fallback {
     position: fixed; left: 0; right: 0; bottom: 0; text-align: center;
     padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
